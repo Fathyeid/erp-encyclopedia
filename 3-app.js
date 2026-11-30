@@ -10,7 +10,7 @@ const T={
   xls:'تصدير Excel',pdf:'تصدير PDF',favEmpty:'لا مفضلة بعد. اضغط النجمة بجانب أي كود.',
   wfIntro:'تسلسل الأكواد في العمليات الشائعة. اضغط أي خطوة لفتح تفاصيلها.',
   adminNote:'لوحة الإدارة تحفظ التعديلات في متصفحك فقط (بدون خادم). صدّر ملف JSON لنقل التعديلات.',add:'إضافة/تعديل كود',save:'حفظ',exp:'تصدير JSON',imp:'استيراد JSON',reset:'مسح كل تعديلاتي',
-  s4note:'SAP S/4HANA: الأكواد المشتركة مع ECC تظهر في مكتبة SAP ERP، وستضاف مكتبة S/4 المستقلة في المرحلة التالية.',
+  s4note:'تغطية أولية للأنظمة السبعة، وليست قائمة كاملة. الأقسام الفارغة قيد الإعداد. أكواد ECC ليست ضمانًا للتوافق مع S/4HANA؛ راجع الإصدار والمصدر.',
   back:'رجوع',mark:'مفضلة',gen:'بُني للمرجع فقط. تحقق من الأكواد في نظامك وإصدارك قبل الاستخدام الفعلي.',
   count:'عدد الأكواد',empty:'هذا القسم قيد الإعداد في هذه المكتبة.'},
  en:{brand:'ERP Encyclopedia',home:'Home',systems:'Systems',compare:'Compare',workflow:'Workflow guide',favs:'Favorites',sources:'Sources',admin:'Admin',
@@ -21,7 +21,7 @@ const T={
   xls:'Export Excel',pdf:'Export PDF',favEmpty:'No favorites yet. Tap the star next to any code.',
   wfIntro:'The order of codes in common processes. Click a step to open it.',
   adminNote:'The admin panel saves edits in this browser only (no server). Export JSON to move edits.',add:'Add / edit a code',save:'Save',exp:'Export JSON',imp:'Import JSON',reset:'Clear my edits',
-  s4note:'SAP S/4HANA: codes shared with ECC appear in the SAP ERP library; a separate S/4 library comes in the next stage.',
+  s4note:'Initial coverage of all seven systems, not a complete catalog. Empty departments are in preparation. ECC codes are not a guarantee of S/4HANA compatibility; check the release and source.',
   back:'Back',mark:'Favorite',gen:'For reference only. Verify codes in your own system and release before real use.',
   count:'Codes',empty:'This section is in preparation for this library.'}
 };
@@ -54,7 +54,7 @@ function view(){
  const h=decodeURIComponent(location.hash.slice(2)||''),p=h.split('/'),a=$('#app');apply();
  if(!h){const all=entries();a.innerHTML=`<h1>${t('brand')}</h1><p class="mut">${t('intro')}</p><h2>${t('systems')}</h2><div class="grid">`+SYS.map(s=>{const n=all.filter(e=>e.sys===s.k).length;return `<a class="card" href="#/sys/${s.k}"><div class="row"><b>${esc(L(s,''))||esc(s.en)}</b><span class="tag ${n?'':'soon'}">${n?n+' '+t('codes'):t('soon')}</span></div><div class="mut">${esc(s.vendor)}</div></a>`}).join('')+`</div><div class="note">${t('s4note')}</div>`;return}
  if(p[0]==='sys'){const s=sysOf(p[1]),all=entries().filter(e=>e.sys===s.k);
-  if(!p[2]){a.innerHTML=`<div class="crumbs"><a href="#/">${t('home')}</a> / ${esc(s.en)}</div><h1>${esc(s.en)}</h1><div class="grid">`+D.map(d=>{const n=all.filter(e=>e.dept===d.k).length;return `<a class="card" href="#/sys/${s.k}/${d.k}"><div class="ic">${d.ic}</div><b>${esc(d.en)}</b><div>${esc(d.ar)}</div><span class="tag ${n?'':'soon'}">${n?n+' '+t('codes'):t('soon')}</span></a>`}).join('')+'</div>';return}
+  if(!p[2]){a.innerHTML=`<div class="crumbs"><a href="#/">${t('home')}</a> / ${esc(s.en)}</div><h1>${esc(s.en)}</h1><div class="grid">`+D.map(d=>{const n=all.filter(e=>e.dept===d.k).length;return `<a class="card" href="#/sys/${s.k}/${d.k}"><div class="ic">${d.ic}</div><b>${esc(lang==='ar'?d.ar:d.en)}</b><span class="tag ${n?'':'soon'}">${n?n+' '+t('codes'):t('soon')}</span></a>`}).join('')+'</div>';return}
   const d=dOf(p[2]),l=all.filter(e=>e.dept===d.k);a.innerHTML=`<div class="crumbs"><a href="#/">${t('home')}</a> / <a href="#/sys/${s.k}">${esc(s.en)}</a> / ${esc(lang==='ar'?d.ar:d.en)}</div><h1>${d.ic} ${esc(lang==='ar'?d.ar:d.en)}</h1>`+(l.length?table(l):`<p class="mut">${t('empty')}</p>`);return}
  if(p[0]==='code'){const e=byId(p.slice(1).join('/'));if(!e){a.textContent=t('noRes');return}const d=dOf(e.dept),s=sysOf(e.sys),L2=(k)=>(lang==='ar'?e[k+'Ar']:e[k+'En'])||[];
   const ol=x=>`<ol>${(x||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`,ul=x=>`<ul>${(x||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
