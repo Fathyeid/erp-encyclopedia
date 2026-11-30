@@ -64,8 +64,8 @@ function view(){
   <h2>${esc(e.en)} <span class="mut">·</span> ${esc(e.ar)}</h2>
   <div class="box"><h3>${t('expl')}</h3><p>${esc(L(e,'d'))}</p><p><b>${t('use')}:</b> ${esc(L(e,'u'))}</p><p><b>${t('ver')}:</b> ${esc(e.ver)}</p></div>
   <div class="box"><h3>${t('steps')}</h3>${ol(L2('st'))}</div><div class="box"><h3>${t('ex')}</h3><p>${esc(L(e,'ex'))}</p></div>
-  <div class="box"><h3>${t('err')}</h3>${ul(L2('er'))}</div><div class="box"><h3>${t('rel')}</h3><p>${e.rel.map(codeLink).join(' · ')}</p></div>
-  <div class="box"><h3>${t('src')}</h3><ul>${srcs.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul></div>`;return}
+  <div class="box"><h3>${t('err')}</h3>${ul(L2('er'))}</div>${ERP.tplHtml(e,lang)}<div class="box"><h3>${t('rel')}</h3><p>${e.rel.map(codeLink).join(' · ')}</p></div>
+  <div class="box"><h3>${t('src')}</h3><ul>${srcs.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join('')}</ul></div>`;ERP.tplBind&&ERP.tplBind();return}
  if(p[0]==='compare'){const l=cmp().map(byId).filter(Boolean);
   if(!l.length){a.innerHTML=`<h1>${t('compare')}</h1><p class="mut">${t('cmpEmpty')}</p>`;return}
   const rows=[['code',e=>`<a class="code" href="#/code/${encodeURIComponent(e.id)}">${esc(e.code)}</a>`],['nameEn',e=>esc(e.en)],['nameAr',e=>esc(e.ar)],['desc',e=>esc(L(e,'d'))],['use',e=>esc(L(e,'u'))],['ver',e=>esc(e.ver)],['rel',e=>e.rel.map(codeLink).join(' ')]];
