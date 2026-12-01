@@ -457,6 +457,8 @@ S('ebswip','Oracle Work in Process User\'s Guide - menu paths','https://docs.ora
 S('ebsq','Oracle Quality User\'s Guide - Navigation Paths','https://docs.oracle.com/cd/E18727-01/doc.121/e13612/T240092T240537.htm');
 S('ebscm','Oracle Cash Management User\'s Guide - Navigation Paths (12.2)','https://docs.oracle.com/cd/E26401_01/doc.122/e48900/T359831T359841.htm');
 S('ebsshp','Oracle Shipping Execution User\'s Guide - navigation paths','https://docs.oracle.com/cd/E18727-01/doc.121/e13431/T414830T414845.htm');
+S('ebsom','Oracle Order Management User\'s Guide (12.2) - sales order windows and Sales Order HTML page','https://docs.oracle.com/cd/E26401_01/doc.122/e48843/T335476T633093.htm');
+S('ebshr','Oracle HRMS Help - Entering a New Employee (Enter Person form)','https://docs.oracle.com/cd/A60725_05/html/comnls/us/per/perwse01.htm');
 const V='Oracle E-Business Suite (12.2 / 11i documentation; responsibility menus differ by setup)';
 var ebs_sys={k:'ebs',en:'Oracle EBS (E-Business Suite)',ar:'أوراكل إي بي إس',vendor:'Oracle',ready:false};
 if(!ERP.systems.some(function(s){return s.k==='ebs'})){var oi=ERP.systems.findIndex(function(s){return s.k==='oracle'});ERP.systems.splice(oi<0?ERP.systems.length:oi+1,0,ebs_sys);}
@@ -533,4 +535,22 @@ V,['Transactions > Query Manager'],['ebsshp'],
 ['Ship 12 MT of packed yellow corn on delivery 100294 to the customer on 2026-12-03 and confirm it to close the lines.','شحن 12 طنًا من الذرة الصفراء المعبأة في التسليم 100294 إلى العميل في 2026-12-03 وتأكيده لإغلاق البنود.'],
 [['Delivery line cannot be ship confirmed because it is not staged or picked.','Shipped quantity exceeds the ordered quantity and the tolerance.','Ship-from organization has no on-hand for the item.'],
 ['لا يمكن تأكيد شحن بند التسليم لأنه غير مجهّز أو غير منتقى.','الكمية المشحونة تتجاوز الكمية المطلوبة والسماحية.','منظمة الشحن ليس بها رصيد للصنف.']]);
+E('ebs','Sales Orders (Order Management)','sd',['Create a Sales Order','إنشاء أمر بيع'],
+['Creates a customer sales order in Oracle Order Management. The cited Oracle guide documents the sales order windows, the Order Organizer and the Sales Order HTML page used to create a sales order; it does not state the menu path, so none is given here.','يُنشئ أمر بيع لعميل في Oracle Order Management. الدليل المذكور يوثق نوافذ أوامر البيع وOrder Organizer وصفحة Sales Order HTML المستخدمة لإنشاء أمر بيع، لكنه لا يذكر مسار القائمة، ولذلك لم يُكتب مسار هنا.'],
+['Use it when a customer order must be entered and then priced, scheduled and shipped. Feature confirmed by the Oracle Order Management guide; navigation path not confirmed by the source.','يُستخدم عند إدخال طلب عميل ثم تسعيره وجدولته وشحنه. الميزة مؤكدة من دليل Oracle Order Management، أما مسار القائمة فغير مؤكد من المصدر.'],
+V,['Shipping > Transactions'],['ebsom','ebsshp'],
+[['Open Oracle Order Management and use the sales order window or the Sales Order HTML page described in the guide (menu path not stated in the source).','Enter the customer, the order type and the ordered items with quantity and price.','Book the order so it can be scheduled, picked and shipped.'],
+['افتح Oracle Order Management واستخدم نافذة أمر البيع أو صفحة Sales Order HTML الموصوفة في الدليل (المسار غير مذكور في المصدر).','أدخل العميل ونوع الطلب والأصناف المطلوبة بالكمية والسعر.','احجز الطلب ليصبح قابلًا للجدولة والانتقاء والشحن.']],
+['Sales order for 20 MT of yellow corn to a feed mill customer at 262 USD/MT, requested delivery 2026-12-10, order type standard.','أمر بيع 20 طنًا من الذرة الصفراء لعميل مصنع أعلاف بسعر 262 دولارًا للطن، التسليم المطلوب 2026-12-10، نوع الطلب قياسي.'],
+[['Order line is not bookable because the item is not orderable in this organization.','Price cannot be found for the customer and item combination.','Requested date cannot be scheduled because supply is short.'],
+['بند الطلب غير قابل للحجز لأن الصنف غير قابل للطلب في هذه المنظمة.','لا يمكن إيجاد سعر لتوليفة العميل والصنف.','لا يمكن جدولة التاريخ المطلوب لأن الإمداد ناقص.']]);
+E('ebs','Enter Person (Oracle HRMS)','hr',['Enter a New Employee','إدخال موظف جديد'],
+['Enters and maintains an employee record in Oracle HRMS. The cited Oracle HRMS Help page documents the Enter Person form used for basic personal information, addresses and work assignment details; it does not state the menu path, so none is given here.','يُدخل ويحدّث سجل الموظف في Oracle HRMS. صفحة مساعدة Oracle HRMS المذكورة توثق نموذج Enter Person للبيانات الشخصية والعناوين وتفاصيل الواجبات الوظيفية، لكنها لا تذكر مسار القائمة، ولذلك لم يُكتب مسار هنا.'],
+['Use it when a new hire must be created with personal data, address and assignment before payroll and time management. Feature confirmed by Oracle HRMS Help; navigation path not confirmed by the source.','يُستخدم عند إنشاء موظف جديد ببياناته وعنوانه وواجباته قبل كشوف الرواتب وإدارة الوقت. الميزة مؤكدة من Oracle HRMS Help، أما مسار القائمة فغير مؤكد من المصدر.'],
+V,['Purchase Orders > Purchase Orders'],['ebshr'],
+[['Open Oracle HRMS and use the Enter Person form described in the help page (menu path not stated in the source).','Enter name, person type and the effective date, then the required details for employees: gender, employee number and date of birth.','Add the address and the work assignment details, then save the record.'],
+['افتح Oracle HRMS واستخدم نموذج Enter Person الموصوف في صفحة المساعدة (المسار غير مذكور في المصدر).','أدخل الاسم ونوع الشخص والتاريخ الفعلي، ثم البيانات المطلوبة للموظف: النوع ورقم الموظف وتاريخ الميلاد.','أضف العنوان وتفاصيل الواجبات الوظيفية ثم احفظ السجل.']],
+['New hire: person type Employee, hire date 2026-12-05, employee number 4417, assigned to the Alexandria warehouse organization.','موظف جديد: نوع الشخص Employee، تاريخ التعيين 2026-12-05، رقم الموظف 4417، مسند إلى منظمة مستودع الإسكندرية.'],
+[['Person cannot be saved because the employee number already exists.','Hire date is outside the open payroll period.','Assignment cannot be created because the organization has no valid payroll.'],
+['لا يمكن حفظ الشخص لأن رقم الموظف موجود بالفعل.','تاريخ التعيين خارج فترة الرواتب المفتوحة.','لا يمكن إنشاء الواجبات لأن المنظمة ليس لها راتب صالح.']]);
 })();
