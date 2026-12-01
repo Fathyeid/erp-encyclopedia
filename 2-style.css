@@ -38,3 +38,6 @@ footer{text-align:center;color:var(--mut);padding:24px;font-size:13px}
 }
 .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ic{display:flex;align-items:center;justify-content:center;color:var(--gold)}
+
+/* size guard: any icon SVG without explicit sizing must not fill the page */
+svg{width:22px;height:22px;flex:0 0 auto}
