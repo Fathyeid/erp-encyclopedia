@@ -14,7 +14,7 @@ window.ERP.depts = [
 window.ERP.systems = [
  {k:'sap-erp',en:'SAP ERP (ECC 6.0)',ar:'SAP ERP (ECC 6.0)',vendor:'SAP',ready:true},
  {k:'s4',en:'SAP S/4HANA',ar:'SAP S/4HANA',vendor:'SAP',ready:false},
- {k:'oracle',en:'Oracle ERP',ar:'Oracle ERP',vendor:'Oracle',ready:false},
+ {k:'oracle',en:'Oracle Fusion Cloud',ar:'أوراكل فيوجن كلاود',vendor:'Oracle',ready:false},
  {k:'d365',en:'Microsoft Dynamics 365',ar:'Microsoft Dynamics 365',vendor:'Microsoft',ready:false},
  {k:'odoo',en:'Odoo',ar:'Odoo',vendor:'Odoo S.A.',ready:false},
  {k:'infor',en:'Infor',ar:'Infor',vendor:'Infor',ready:false},
