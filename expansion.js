@@ -34,6 +34,22 @@ S('nswork','NetSuite Help - Entering a Work Order','https://docs.oracle.com/en/c
 S('nsemp','NetSuite Help - Adding an Employee','https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N894212.html','Official docs');
 S('nsqi','NetSuite Help - Creating a Quality Inspection','https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0516021348.html','Official docs');
 S('nsbank','NetSuite Help - Reconciling Bank and Credit Card Statements','https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_20260810009.html','Official docs');
+
+// Inline SVG icons: emoji glyphs render as boxes on systems without an emoji font.
+const IC={
+proc:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 11.2h11.2L21 7H6"/></svg>',
+fin:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>',
+inv:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
+wm:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V9l10-5 10 5v12"/><path d="M6 21v-6h5v6M14 21v-6h4v6"/></svg>',
+sd:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>',
+log:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>',
+prod:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>',
+hr:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16.5 5.6a3 3 0 0 1 0 5.6M18 14.4c2.1.6 3.5 2.3 3.5 5.6"/></svg>',
+qm:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg>',
+tr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 21h14M6.5 21V11M11 21V11M13 21V11M17.5 21V11"/></svg>'};
+ERP.depts.forEach(function(d){ if(IC[d.k]) d.ic=IC[d.k]; });
+// The Infor LN purchase-order code was filed under the Infor M3 system; M3 procurement is covered by PPS200.
+ERP.entries=ERP.entries.filter(function(e){return e.id.indexOf('infor:tdpur4100m000')!==0;});
 const V_S4='SAP S/4HANA (classic GUI; verify release and compatibility scope)';
 const V_OR='Oracle Fusion Cloud (per Oracle docs 26b-26d)';
 const V_D='Dynamics 365 Supply Chain Management / Finance (per Microsoft Learn)';
