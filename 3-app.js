@@ -21,7 +21,7 @@ const T={
   xls:'Export Excel',pdf:'Export PDF',favEmpty:'No favorites yet. Tap the star next to any code.',
   wfIntro:'The order of codes in common processes. Click a step to open it.',
   adminNote:'The admin panel saves edits in this browser only (no server). Export JSON to move edits.',add:'Add / edit a code',save:'Save',exp:'Export JSON',imp:'Import JSON',reset:'Clear my edits',
-  s4note:'Every system now has at least one code in each of the ten departments, but this is initial coverage, not a complete catalog. In Oracle EBS, eight codes carry a navigation path stated in Oracle's own guides, and two are confirmed at feature level by Oracle documentation that does not state the menu path; each code page says which. ECC codes are not a guarantee of S/4HANA compatibility; check the release and source before use.',
+  s4note:'Every system now has at least one code in each of the ten departments, but this is initial coverage, not a complete catalog. In Oracle EBS, eight codes carry a navigation path stated in Oracle documentation, and two are confirmed at feature level by Oracle documentation that does not state the menu path; each code page says which. ECC codes are not a guarantee of S/4HANA compatibility; check the release and source before use.',
   back:'Back',mark:'Favorite',gen:'For reference only. Verify codes in your own system and release before real use.',
   count:'Codes',empty:'This section is in preparation for this library.'}
 };
