@@ -3,14 +3,14 @@ const $=s=>document.querySelector(s), LS=localStorage;
 let lang=LS.lang||'ar', theme=LS.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 const T={
  ar:{brand:'موسوعة أنظمة تخطيط موارد المؤسسات',home:'الرئيسية',systems:'الأنظمة',compare:'مقارنة',workflow:'دليل سير العمل',favs:'المفضلة',sources:'المصادر',admin:'الإدارة',
-  search:'ابحث بالكود أو الاسم (عربي/English)...',code:'الكود',nameEn:'اسم العملية (English)',nameAr:'اسم العملية (عربي)',desc:'وصف الوظيفة',use:'طريقة الاستخدام',ver:'النظام والإصدار',rel:'الأكواد المرتبطة',
+  search:'ابحث بالكود أو بالاسم...',code:'الكود',nameEn:'الاسم بالإنجليزية',nameAr:'الاسم بالعربية',desc:'وصف الوظيفة',use:'طريقة الاستخدام',ver:'النظام والإصدار',rel:'الأكواد المرتبطة',
   steps:'خطوات الاستخدام',ex:'مثال عملي',err:'الأخطاء الشائعة',src:'المصادر',expl:'الشرح',codes:'كود',soon:'قيد الإعداد',ready:'متاح',noRes:'لا نتائج',
   intro:'مرجع تعليمي للأكواد والأوامر والوظائف في أنظمة ERP. مرجع فقط: لا يتصل بأي نظام حقيقي. كل كود مرتبط بمصدره، والأكواد المتاحة حاليًا مأخوذة من مصادر موثقة.',
   toCompare:'أضف للمقارنة',inCompare:'في المقارنة',cmpEmpty:'اختر كودين أو أكثر من صفحة أي كود (زر المقارنة).',clear:'مسح',
   xls:'تصدير Excel',pdf:'تصدير PDF',favEmpty:'لا مفضلة بعد. اضغط النجمة بجانب أي كود.',
   wfIntro:'تسلسل الأكواد في العمليات الشائعة. اضغط أي خطوة لفتح تفاصيلها.',
   adminNote:'لوحة الإدارة تحفظ التعديلات في متصفحك فقط (بدون خادم). صدّر ملف JSON لنقل التعديلات.',add:'إضافة/تعديل كود',save:'حفظ',exp:'تصدير JSON',imp:'استيراد JSON',reset:'مسح كل تعديلاتي',
-  s4note:'تغطية أولية للأنظمة السبعة، وليست قائمة كاملة. الأقسام الفارغة قيد الإعداد. أكواد ECC ليست ضمانًا للتوافق مع S/4HANA؛ راجع الإصدار والمصدر.',
+  s4note:'كل نظام له الآن كود واحد على الأقل في كل قسم من الأقسام العشرة، لكنها تغطية أولية وليست قائمة كاملة. أكواد ECC ليست ضمانًا للتوافق مع S/4HANA؛ راجع الإصدار والمصدر قبل الاستخدام.',
   back:'رجوع',mark:'مفضلة',gen:'بُني للمرجع فقط. تحقق من الأكواد في نظامك وإصدارك قبل الاستخدام الفعلي.',
   count:'عدد الأكواد',empty:'هذا القسم قيد الإعداد في هذه المكتبة.'},
  en:{brand:'ERP Encyclopedia',home:'Home',systems:'Systems',compare:'Compare',workflow:'Workflow guide',favs:'Favorites',sources:'Sources',admin:'Admin',
@@ -21,7 +21,7 @@ const T={
   xls:'Export Excel',pdf:'Export PDF',favEmpty:'No favorites yet. Tap the star next to any code.',
   wfIntro:'The order of codes in common processes. Click a step to open it.',
   adminNote:'The admin panel saves edits in this browser only (no server). Export JSON to move edits.',add:'Add / edit a code',save:'Save',exp:'Export JSON',imp:'Import JSON',reset:'Clear my edits',
-  s4note:'Initial coverage of all seven systems, not a complete catalog. Empty departments are in preparation. ECC codes are not a guarantee of S/4HANA compatibility; check the release and source.',
+  s4note:'Every system now has at least one code in each of the ten departments, but this is initial coverage, not a complete catalog. ECC codes are not a guarantee of S/4HANA compatibility; check the release and source before use.',
   back:'Back',mark:'Favorite',gen:'For reference only. Verify codes in your own system and release before real use.',
   count:'Codes',empty:'This section is in preparation for this library.'}
 };
@@ -61,7 +61,7 @@ function view(){
   const srcs=e.src.map(k=>ERP.sources.find(x=>x.k===k)).filter(Boolean);
   a.innerHTML=`<div class="crumbs"><a href="#/">${t('home')}</a> / <a href="#/sys/${s.k}">${esc(s.en)}</a> / <a href="#/sys/${s.k}/${d.k}">${esc(lang==='ar'?d.ar:d.en)}</a></div>
   <div class="row"><h1><span class="code">${esc(e.code)}</span></h1>${starBtn(e.id)}<button class="btn" data-cmp="${esc(e.id)}">${cmp().includes(e.id)?t('inCompare'):t('toCompare')}</button></div>
-  <h2>${esc(e.en)} <span class="mut">·</span> ${esc(e.ar)}</h2>
+  <h2>${esc(lang==='ar'?e.ar:e.en)}</h2>
   <div class="box"><h3>${t('expl')}</h3><p>${esc(L(e,'d'))}</p><p><b>${t('use')}:</b> ${esc(L(e,'u'))}</p><p><b>${t('ver')}:</b> ${esc(e.ver)}</p></div>
   <div class="box"><h3>${t('steps')}</h3>${ol(L2('st'))}</div><div class="box"><h3>${t('ex')}</h3><p>${esc(L(e,'ex'))}</p></div>
   <div class="box"><h3>${t('err')}</h3>${ul(L2('er'))}</div>${ERP.tplHtml(e,lang)}<div class="box"><h3>${t('rel')}</h3><p>${e.rel.map(codeLink).join(' · ')}</p></div>
