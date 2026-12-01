@@ -10,7 +10,7 @@ const T={
   xls:'تصدير Excel',pdf:'تصدير PDF',favEmpty:'لا مفضلة بعد. اضغط النجمة بجانب أي كود.',
   wfIntro:'تسلسل الأكواد في العمليات الشائعة. اضغط أي خطوة لفتح تفاصيلها.',
   adminNote:'لوحة الإدارة تحفظ التعديلات في متصفحك فقط (بدون خادم). صدّر ملف JSON لنقل التعديلات.',add:'إضافة/تعديل كود',save:'حفظ',exp:'تصدير JSON',imp:'استيراد JSON',reset:'مسح كل تعديلاتي',
-  s4note:'كل نظام له الآن كود واحد على الأقل في كل قسم من الأقسام العشرة، لكنها تغطية أولية وليست قائمة كاملة. أكواد ECC ليست ضمانًا للتوافق مع S/4HANA؛ راجع الإصدار والمصدر قبل الاستخدام.',
+  s4note:'معظم الأنظمة بها الآن كود واحد على الأقل في كل قسم من الأقسام العشرة، لكن التغطية أولية وليست قائمة كاملة. تغطية Oracle EBS أقل من عشرة أقسام، ويظهر النقص في صفحة النظام. أكواد ECC ليست ضمانًا للتوافق مع S/4HANA؛ راجع الإصدار والمصدر قبل الاستخدام.',
   back:'رجوع',mark:'مفضلة',gen:'بُني للمرجع فقط. تحقق من الأكواد في نظامك وإصدارك قبل الاستخدام الفعلي.',
   count:'عدد الأكواد',empty:'هذا القسم قيد الإعداد في هذه المكتبة.'},
  en:{brand:'ERP Encyclopedia',home:'Home',systems:'Systems',compare:'Compare',workflow:'Workflow guide',favs:'Favorites',sources:'Sources',admin:'Admin',
@@ -21,7 +21,7 @@ const T={
   xls:'Export Excel',pdf:'Export PDF',favEmpty:'No favorites yet. Tap the star next to any code.',
   wfIntro:'The order of codes in common processes. Click a step to open it.',
   adminNote:'The admin panel saves edits in this browser only (no server). Export JSON to move edits.',add:'Add / edit a code',save:'Save',exp:'Export JSON',imp:'Import JSON',reset:'Clear my edits',
-  s4note:'Every system now has at least one code in each of the ten departments, but this is initial coverage, not a complete catalog. ECC codes are not a guarantee of S/4HANA compatibility; check the release and source before use.',
+  s4note:'Most systems now have at least one code in each of the ten departments, but this is initial coverage, not a complete catalog. Oracle EBS coverage is below ten departments; the system page shows where it is short. ECC codes are not a guarantee of S/4HANA compatibility; check the release and source before use.',
   back:'Back',mark:'Favorite',gen:'For reference only. Verify codes in your own system and release before real use.',
   count:'Codes',empty:'This section is in preparation for this library.'}
 };
