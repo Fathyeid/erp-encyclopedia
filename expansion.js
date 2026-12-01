@@ -446,3 +446,91 @@ ERP.tplHtml=function(e,lang){
 };
 
 })();
+// ---------- Oracle E-Business Suite (12.2 / 11i docs): separate product from Oracle Fusion Cloud ----------
+(function(){
+const S=(k,name,url)=>ERP.sources.push({k,name,url,type:'Official docs'});
+S('ebspo','Oracle Purchasing User\'s Guide - Navigation Paths','https://docs.oracle.com/cd/E18727_01/doc.121/e13410/T446883T443961.htm');
+S('ebsap','Oracle Payables User\'s Guide - Navigation Paths (12.2)','https://docs.oracle.com/cd/E26401_01/doc.122/e48760/T295436T367736.htm');
+S('ebsinv','Oracle Inventory User\'s Guide - Navigation Paths','https://docs.oracle.com/cd/E18727-01/doc.121/e13450/T291651T471479.htm');
+S('ebswms','Oracle Warehouse Management User\'s Guide - Navigation Paths (12.2)','https://docs.oracle.com/cd/E26401_01/doc.122/e48830/T211976T318285.htm');
+S('ebswip','Oracle Work in Process User\'s Guide - menu paths','https://docs.oracle.com/cd/A60725_05/html/comnls/us/menu/work_in.htm');
+S('ebsq','Oracle Quality User\'s Guide - Navigation Paths','https://docs.oracle.com/cd/E18727-01/doc.121/e13612/T240092T240537.htm');
+S('ebscm','Oracle Cash Management User\'s Guide - Navigation Paths (12.2)','https://docs.oracle.com/cd/E26401_01/doc.122/e48900/T359831T359841.htm');
+S('ebsshp','Oracle Shipping Execution User\'s Guide - navigation paths','https://docs.oracle.com/cd/E18727-01/doc.121/e13431/T414830T414845.htm');
+const V='Oracle E-Business Suite (12.2 / 11i documentation; responsibility menus differ by setup)';
+var ebs_sys={k:'ebs',en:'Oracle EBS (E-Business Suite)',ar:'أوراكل إي بي إس',vendor:'Oracle',ready:false};
+if(!ERP.systems.some(function(s){return s.k==='ebs'})){var oi=ERP.systems.findIndex(function(s){return s.k==='oracle'});ERP.systems.splice(oi<0?ERP.systems.length:oi+1,0,ebs_sys);}
+
+E('ebs','Purchase Orders > Purchase Orders','proc',['Enter a Purchase Order','إدخال أمر شراء'],
+['Enters a purchase order in Oracle Purchasing against a supplier, with price, quantity and delivery terms, and approves it so it can be received and matched.','يُدخل أمر شراء في Oracle Purchasing على مورد بالسعر والكمية وشروط التسليم، ويُعتمد ليصبح قابلًا للاستلام والمطابقة.'],
+['Use it for direct buys and for converting an approved requisition into a purchase order.','يُستخدم للشراء المباشر ولتحويل طلب شراء معتمد إلى أمر شراء.'],
+V,['Invoices > Entry > Invoices'],['ebspo'],
+[['Open the Purchasing responsibility and choose Purchase Orders > Purchase Orders.','Enter supplier, ship-to and bill-to, then the lines with item, quantity and price.','Approve the order; the approval action sends it to the supplier and makes it receivable.'],
+['افتح مسؤولية المشتريات واختر Purchase Orders > Purchase Orders.','أدخل المورد وموقع التسليم والفوترة ثم البنود بالصنف والكمية والسعر.','اعتمد الأمر؛ فيُرسل للمورد ويصبح قابلًا للاستلام.']],
+['Order 5,000 MT yellow corn from a grain supplier at 245 USD/MT, ship-to the Alexandria warehouse, delivery 2026-12-20.','أمر شراء 5,000 طن ذرة صفراء من مورد حبوب بسعر 245 دولارًا للطن، التسليم إلى مستودع الإسكندرية في 2026-12-20.'],
+[['Order cannot be approved because the buyer has no approval limit for the amount.','Supplier site is not valid for the ship-to organization.','Price is missing for the item and supplier combination.'],
+['لا يمكن اعتماد الأمر لأن المشتري ليس له حد اعتماد لهذا المبلغ.','موقع المورد غير صالح لمنظمة التسليم.','السعر ناقص لتوليفة الصنف والمورد.']]);
+E('ebs','Invoices > Entry > Invoices','fin',['Enter an Invoice (Payables)','إدخال فاتورة (الحسابات الدائنة)'],
+['Enters a supplier invoice in Oracle Payables and matches it to the purchase order and receipt, so it can be validated, approved and paid.','يُدخل فاتورة مورد في Oracle Payables ويطابقها مع أمر الشراء والاستلام لتُتحقق وتُعتمد وتُدفع.'],
+['Use it for every supplier invoice, matched or unmatched.','يُستخدم لكل فاتورة مورد، مطابقة أو غير مطابقة.'],
+V,['Purchase Orders > Purchase Orders'],['ebsap'],
+[['Open the Payables responsibility and choose Invoices > Entry > Invoices.','Enter the supplier, invoice number, date, amount and the distribution lines.','Match to the purchase order or receipt when required, then validate the invoice.'],
+['افتح مسؤولية الحسابات الدائنة واختر Invoices > Entry > Invoices.','أدخل المورد ورقم الفاتورة والتاريخ والمبلغ وبنود التوزيع.','طابق مع أمر الشراء أو الاستلام عند الطلب ثم تحقق من الفاتورة.']],
+['Invoice INV-88231 from a grain supplier, 1,219,800 USD, dated 2026-12-21, matched to PO 4500001.','الفاتورة INV-88231 من مورد حبوب بمبلغ 1,219,800 دولار بتاريخ 2026-12-21 ومطابقة لأمر الشراء 4500001.'],
+[['Invoice is on hold: the match variance exceeds the tolerance.','Accounting period is closed for the invoice date.','Supplier site is inactive for the payment terms used.'],
+['الفاتورة موقوفة: فرق المطابقة يتجاوز حد السماح.','الفترة المحاسبية مغلقة لتاريخ الفاتورة.','موقع المورد غير نشط لشروط الدفع المستخدمة.']]);
+E('ebs','Transactions > Interorganization Transfer','inv',['Interorganization Transfer','تحويل بين المنظمات'],
+['Moves inventory between organizations or subinventories in Oracle Inventory and records the shipment and receipt of the transferred quantity.','ينقل المخزون بين المنظمات أو المخازن الفرعية في Oracle Inventory ويسجّل شحن الكمية المنقولة واستلامها.'],
+['Use it to balance stock between warehouses without a purchase or a sale.','يُستخدم لموازنة المخزون بين المستودعات بدون شراء أو بيع.'],
+V,['Receiving > All'],['ebsinv'],
+[['Open the Inventory responsibility and choose Transactions > Interorganization Transfer.','Enter the source and destination organizations, item and quantity, and the transfer date.','Save to ship the quantity; the destination organization receives it.'],
+['افتح مسؤولية المخزون واختر Transactions > Interorganization Transfer.','أدخل المنظمة المصدر والهدف والصنف والكمية وتاريخ التحويل.','احفظ لشحن الكمية وتستلمها المنظمة الهدف.']],
+['Transfer 200 bags of item 100-200 from the Cairo warehouse to the Alexandria warehouse on 2026-12-05.','تحويل 200 شيكارة من الصنف 100-200 من مستودع القاهرة إلى مستودع الإسكندرية في 2026-12-05.'],
+[['Transfer fails because the destination organization has no shipping network with the source.','Quantity exceeds on-hand in the source subinventory.','Item is not assigned to the destination organization.'],
+['يفشل التحويل لأن المنظمة الهدف لا تملك شبكة شحن مع المصدر.','الكمية تتجاوز المتاح في المخزن الفرعي المصدر.','الصنف غير مسند للمنظمة الهدف.']]);
+E('ebs','Receiving > All','wm',['Receive Goods (WMS)','استلام البضاعة (إدارة المستودعات)'],
+['Oracle Warehouse Management receiving records inbound goods against a purchase order or an advance shipment notice and directs them to a put-away location.','يسجّل استلام Oracle Warehouse Management البضاعة الواردة مقابل أمر شراء أو إشعار شحن مسبق ويوجّهها إلى موقع تخزين.'],
+['Use it when the truck arrives and goods must be received, checked and put away.','يُستخدم عند وصول الشاحنة والحاجة لاستلام البضاعة وفحصها وتخزينها.'],
+V,['Tasks > Acc Next Task','Purchase Orders > Purchase Orders'],['ebswms'],
+[['Open the Warehouse Management responsibility and choose Receiving > All.','Find the expected receipt or enter the purchase order and the received quantities.','Confirm the receipt; WMS generates the put-away task for the material handling equipment or the operator.'],
+['افتح مسؤولية إدارة المستودعات واختر Receiving > All.','اعثر على الاستلام المتوقع أو أدخل أمر الشراء والكميات المستلمة.','أكّد الاستلام؛ ويولّد النظام مهمة التخزين للمعدة أو للمشغل.']],
+['Receive 4,980 MT of yellow corn against PO 4500001; WMS creates put-away tasks to silo 3.','استلام 4,980 طنًا من الذرة الصفراء مقابل أمر الشراء 4500001؛ ويولّد النظام مهام تخزين إلى الصومعة 3.'],
+[['Receipt is rejected because the quantity exceeds the ordered tolerance.','No put-away task is created because the item has no put-away rule.','Label cannot be printed: the label format is not assigned to the printer.'],
+['يُرفض الاستلام لأن الكمية تتجاوز حد التسامح المطلوب.','لا تُنشأ مهمة تخزين لأن الصنف ليس له قاعدة تخزين.','لا يمكن طباعة الملصق: تنسيق الملصق غير مسند للطابعة.']]);
+E('ebs','Discrete > AutoCreate Orders','prod',['AutoCreate Discrete Jobs','إنشاء أوامر عمل تلقائيًا'],
+['Creates discrete work orders in Oracle Work in Process from a planned order or a sales order, carrying the assembly, quantity and routing.','ينشئ أوامر عمل منفصلة في Oracle Work in Process من أمر مخطّط أو أمر بيع، مع المجمّع والكمية والمسار.'],
+['Use it to turn a production plan or a make-to-order sales line into jobs on the shop floor.','يُستخدم لتحويل خطة إنتاج أو بند بيع للتصنيع إلى أوامر عمل على أرض المصنع.'],
+V,['Work Orders (Manufacturing)'],['ebswip'],
+[['Open the Work in Process responsibility and choose Discrete > AutoCreate Orders.','Enter the source: planned orders, sales orders or the item and quantity you need.','Review the proposed jobs, adjust dates and quantities, then create them.'],
+['افتح مسؤولية الإنتاج واختر Discrete > AutoCreate Orders.','أدخل المصدر: أوامر مخططة أو أوامر بيع أو الصنف والكمية المطلوبة.','راجع أوامر العمل المقترحة وعدّل التواريخ والكميات ثم أنشئها.']],
+['Create a job for 5 MT of poultry feed mix from this week\u2019s planned orders, starting 2026-12-02.','إنشاء أمر عمل لإنتاج 5 أطنان خلطة علف دواجن من الأوامر المخططة لهذا الأسبوع بدءًا من 2026-12-02.'],
+[['No rows appear because the plan has no unassigned planned orders for the item.','Job cannot be created because the assembly has no routing.','Supply is short: components are not available for the requested start date.'],
+['لا تظهر صفوف لأن الخطة ليس بها أوامر مخططة غير مسندة للصنف.','لا يمكن إنشاء أمر العمل لأن المجمّع ليس له مسار تصنيع.','الإمداد ناقص: المكونات غير متاحة لتاريخ البدء المطلوب.']]);
+E('ebs','Quality > Results','qm',['Enter Quality Results','إدخال نتائج الجودة'],
+['Records inspection results in Oracle Quality against a collection plan, so a lot or a job can be accepted or rejected on measured values.','يسجّل نتائج الفحص في Oracle Quality مقابل خطة تجميع، لتُقبل التشغيلة أو تُرفض بناءً على قيم مقاسة.'],
+['Use it when material must be measured and the result recorded against the collection plan.','يُستخدم عند الحاجة لقياس المادة وتسجيل النتيجة مقابل خطة التجميع.'],
+V,['Results > Inquiries > Action Log'],['ebsq'],
+[['Open the Quality responsibility and choose Quality > Results.','Select the collection plan and the source document (receipt, job or lot).','Enter the measured values for each collection element and save; the action rules decide acceptance.'],
+['افتح مسؤولية الجودة واختر Quality > Results.','اختر خطة التجميع والمستند المصدر (استلام أو أمر عمل أو تشغيلة).','أدخل القيم المقاسة لكل عنصر تجميع واحفظ؛ وتحدد قواعد الإجراءات القبول.']],
+['Record moisture 13.5 percent and protein 8.4 percent for batch B-2026-1220 against the incoming material plan; both inside limits.','تسجيل الرطوبة 13.5% والبروتين 8.4% للتشغيلة B-2026-1220 مقابل خطة المواد الواردة، وكلاهما داخل الحدود.'],
+[['No collection plan is available for the item and source document.','Value is rejected because it is outside the specification limits.','Result cannot be saved because the plan is not enabled for the organization.'],
+['لا توجد خطة تجميع متاحة للصنف والمستند المصدر.','تُرفض القيمة لأنها خارج حدود المواصفة.','لا يمكن حفظ النتيجة لأن الخطة غير مفعّلة للمنظمة.']]);
+E('ebs','Bank Reconciliation > Manual Clearing > Clear Transactions','tr',['Clear Bank Transactions','مطابقة حركات البنك'],
+['Manually clears bank statement lines against payments and receipts in Oracle Cash Management, and creates the adjustments for bank charges and errors.','يطابق يدويًا بنود كشف البنك مع المدفوعات والمقبوضات في Oracle Cash Management، وينشئ تسويات المصاريف والأخطاء البنكية.'],
+['Use it when automatic reconciliation leaves items unmatched or a bank error must be corrected.','يُستخدم عندما تترك المطابقة الآلية بنودًا غير مطابقة أو عند تصحيح خطأ بنكي.'],
+V,['Invoices > Entry > Invoices'],['ebscm'],
+[['Open the Cash Management responsibility and choose Bank Reconciliation > Manual Clearing > Clear Transactions.','Enter the bank account and statement line, and find the matching payment or receipt.','Clear the transaction, create an adjustment for a bank charge, then complete the reconciliation.'],
+['افتح مسؤولية إدارة النقد واختر Bank Reconciliation > Manual Clearing > Clear Transactions.','أدخل الحساب البنكي وبند الكشف واعثر على الدفعة أو الإيصال المطابق.','طابق الحركة، وأنشئ تسوية للمصروف البنكي، ثم أكمل المطابقة.']],
+['A 450 EGP bank fee on the December statement: clear the line, create the bank charge adjustment, and the statement balances.','مصروف بنكي 450 جنيهًا في كشف ديسمبر: مطابقة البند وإنشاء تسوية المصروف البنكي ليتوازن الكشف.'],
+[['Transaction cannot be cleared because the amount or currency differs.','Statement cannot be completed because the difference is not zero.','Accounting period is closed for the adjustment date.'],
+['لا يمكن مطابقة الحركة لأن المبلغ أو العملة مختلفة.','لا يمكن إكمال الكشف لأن الفرق ليس صفرًا.','الفترة المحاسبية مغلقة لتاريخ التسوية.']]);
+E('ebs','Shipping > Transactions','log',['Ship Confirm a Delivery','تأكيد شحن تسليم'],
+['Confirms shipment of a delivery in Oracle Shipping Execution, which records the quantities shipped, closes the delivery lines and creates the inventory issue.','يؤكد شحن التسليم في Oracle Shipping Execution، فيسجل الكميات المشحونة ويغلق بنود التسليم وينشئ صرف المخزون.'],
+['Use it when goods leave the warehouse and the shipment must be recorded against the delivery and the order.','يُستخدم عند خروج البضاعة من المستودع وتسجيل الشحنة على التسليم والطلب.'],
+V,['Transactions > Query Manager'],['ebsshp'],
+[['Open the Order Management or Shipping responsibility and choose Shipping > Transactions.','Query the delivery by order number or delivery name, then open its lines and details.','Choose Ship Confirm, verify quantities and the ship-from and ship-to, then confirm.'],
+['افتح مسؤولية إدارة الطلبات أو الشحن واختر Shipping > Transactions.','استعلم عن التسليم برقم الطلب أو اسم التسليم ثم افتح بنوده وتفاصيله.','اختر Ship Confirm وتحقق من الكميات ومن موقع الشحن والوصول ثم أكّد.']],
+['Ship 12 MT of packed yellow corn on delivery 100294 to the customer on 2026-12-03 and confirm it to close the lines.','شحن 12 طنًا من الذرة الصفراء المعبأة في التسليم 100294 إلى العميل في 2026-12-03 وتأكيده لإغلاق البنود.'],
+[['Delivery line cannot be ship confirmed because it is not staged or picked.','Shipped quantity exceeds the ordered quantity and the tolerance.','Ship-from organization has no on-hand for the item.'],
+['لا يمكن تأكيد شحن بند التسليم لأنه غير مجهّز أو غير منتقى.','الكمية المشحونة تتجاوز الكمية المطلوبة والسماحية.','منظمة الشحن ليس بها رصيد للصنف.']]);
+})();
